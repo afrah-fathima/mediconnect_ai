@@ -1,0 +1,9 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}MediConnect AI{% endblock %}</title><link rel="stylesheet" href="{% static 'core/css/style.css' %}"></head>
+<body style="--primary:{{ settings_obj.primary_color|default:'#2457e6' }};--accent:{{ settings_obj.accent_color|default:'#8b7cf6' }}">
+<header class="topbar"><a class="brand" href="/"><span class="brandmark">✚</span><span>{{ settings_obj.hospital_name|default:"MediConnect AI" }}<small>AI PATIENT FLOW</small></span></a>
+<nav><a href="/">Home</a><a href="/dashboard/">Dashboard</a><a href="/appointments/">Appointments</a><a href="/assistant/">AI Assistant</a><a href="/doctors/">Doctors</a></nav><a class="nav-cta" href="/appointments/">Book a visit ↗</a></header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main><footer><span>✚ {{ settings_obj.hospital_name|default:"MediConnect AI" }}</span><span>Built with Python · Django · Designed for better patient flow</span><span>English / العربية</span></footer>
+<script src="{% static 'core/js/app.js' %}"></script>{% block scripts %}{% endblock %}</body></html>

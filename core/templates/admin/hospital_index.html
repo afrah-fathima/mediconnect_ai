@@ -1,0 +1,80 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<style>
+.mc-hero {
+    padding: 28px;
+    color: white;
+    border-radius: 16px;
+    background: linear-gradient(120deg,#123b70,#2869c7);
+    margin-bottom: 24px;
+}
+.mc-hero h2 { color:white; margin:0 0 8px; font-size:26px; }
+.mc-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+    gap:16px;
+    margin-bottom:28px;
+}
+.mc-card {
+    background:var(--body-bg,#fff);
+    border:1px solid var(--hairline-color,#ddd);
+    padding:20px;
+    border-radius:14px;
+}
+.mc-card span { color:var(--body-quiet-color,#777); font-size:13px; }
+.mc-card strong { display:block; font-size:30px; margin-top:10px; }
+.mc-links {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:13px;
+    margin-bottom:25px;
+}
+.mc-links a {
+    padding:17px;
+    border:1px solid var(--hairline-color,#ddd);
+    border-radius:12px;
+    text-decoration:none;
+    font-weight:600;
+    background:var(--body-bg,#fff);
+}
+.mc-links a:hover { border-color:#2869c7; color:#2869c7; }
+.mc-heading { font-size:19px; margin:25px 0 14px; }
+</style>
+
+<div class="mc-hero">
+    <h2>Welcome to MediConnect AI</h2>
+    <p>Smart Hospital Management & Patient Care Platform</p>
+</div>
+
+<h2 class="mc-heading">Hospital Overview</h2>
+
+<div class="mc-grid">
+    <div class="mc-card"><span>Total Doctors</span><strong>{{ total_doctors }}</strong></div>
+    <div class="mc-card"><span>Available Doctors</span><strong>{{ available_doctors }}</strong></div>
+    <div class="mc-card"><span>Total Patients</span><strong>{{ total_patients }}</strong></div>
+    <div class="mc-card"><span>Staff Members</span><strong>{{ total_staff }}</strong></div>
+    <div class="mc-card"><span>Departments</span><strong>{{ total_departments }}</strong></div>
+    <div class="mc-card"><span>Total Appointments</span><strong>{{ total_appointments }}</strong></div>
+    <div class="mc-card"><span>Pending Appointments</span><strong>{{ pending_appointments }}</strong></div>
+    <div class="mc-card"><span>Accepted Appointments</span><strong>{{ accepted_appointments }}</strong></div>
+    <div class="mc-card"><span>Today's Appointments</span><strong>{{ today_appointments }}</strong></div>
+    <div class="mc-card"><span>Unresolved Queries</span><strong>{{ open_queries }}</strong></div>
+</div>
+
+<h2 class="mc-heading">Management Centre</h2>
+
+<div class="mc-links">
+    <a href="core/doctor/">🩺 Doctor Management</a>
+    <a href="core/department/">🏥 Department Management</a>
+    <a href="core/patient/">👥 Patient Management</a>
+    <a href="core/appointment/">📅 Appointment Management</a>
+    <a href="core/staffprofile/">🧑‍⚕️ Staff Management</a>
+    <a href="core/staffquery/">💬 Staff Queries</a>
+    <a href="core/hospitalsettings/">⚙️ Hospital Settings</a>
+    <a href="auth/user/">🔐 User Accounts</a>
+    <a href="auth/group/">👤 Permission Groups</a>
+</div>
+
+{{ block.super }}
+{% endblock %}
